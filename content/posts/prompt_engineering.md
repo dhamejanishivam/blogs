@@ -14,8 +14,8 @@ You just ask directly, with no example. The system figures it out from training.
 
 ```python
 # zero-shot prompt
-prompt = "Summarize the following text in one sentence: 
-Apple releases a new iPhone with better battery life and camera."
+prompt = """Summarize the following text in one sentence:
+Apple releases a new iPhone with better battery life and camera."""
 ```
 
 ### One-shot prompting  
@@ -60,5 +60,5 @@ You simply state what you want in clear, direct terms. Think of it as zero-shot 
 prompt = "List three pros and three cons of electric cars."
 ```
 
-## Refrences
+## References
 [1] . Lilian Weng : <a href='https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/'>Article on Prompt Engineering</a>

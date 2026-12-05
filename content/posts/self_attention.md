@@ -2,6 +2,7 @@
 date = '2026-04-25'
 draft = false
 title = 'Self-Attention Mechanism'
+math = true
 +++
 
 Self-attention is the core component of the Transformer architecture. It allows a model to weigh the importance of different words in an input sequence when processing a specific word.

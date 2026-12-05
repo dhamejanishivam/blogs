@@ -4,10 +4,135 @@
     <title>Posts on Shivam’s Blog</title>
     <link>https://dhamejanishivam.github.io/blogs/posts/</link>
     <description>Recent content in Posts on Shivam’s Blog</description>
-    <generator>Hugo -- 0.148.2</generator>
+    <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 21 Aug 2025 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://dhamejanishivam.github.io/blogs/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cloudflare Tunnel Without a Public IP</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</guid>
+      <description>&lt;p&gt;Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.&lt;/p&gt;
+&lt;h3 id=&#34;what-you-need&#34;&gt;What you need&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;A domain added to Cloudflare.&lt;/li&gt;
+&lt;li&gt;A server that can make outbound HTTPS connections.&lt;/li&gt;
+&lt;li&gt;The service you want to publish listening locally, for example on &lt;code&gt;localhost:8080&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;how-a-request-reaches-your-server&#34;&gt;How a request reaches your server&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; runs on your server and opens outbound connections to Cloudflare&amp;rsquo;s edge.&lt;/li&gt;
+&lt;li&gt;In the Zero Trust dashboard you create a tunnel and add a public hostname, for example &lt;code&gt;app.example.com&lt;/code&gt;, pointing to &lt;code&gt;http://localhost:8080&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Cloudflare creates the DNS record for that hostname.&lt;/li&gt;
+&lt;li&gt;A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to &lt;code&gt;cloudflared&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; forwards it to &lt;code&gt;localhost:8080&lt;/code&gt; on your server.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Docker Compose for Beginners</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</guid>
+      <description>&lt;p&gt;Docker Compose runs a multi-container application from a single YAML file. Instead of typing long &lt;code&gt;docker run&lt;/code&gt; commands every time, you describe the services once and start them together.&lt;/p&gt;
+&lt;h3 id=&#34;a-minimal-compose-file&#34;&gt;A minimal Compose file&lt;/h3&gt;
+&lt;p&gt;Save this as &lt;code&gt;docker-compose.yml&lt;/code&gt; in a directory that also contains a folder named &lt;code&gt;html&lt;/code&gt; with an &lt;code&gt;index.html&lt;/code&gt; file inside it:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;services&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;web&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;nginx:alpine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;8080:80&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;./html:/usr/share/nginx/html:ro&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;services&lt;/code&gt; is where each container is defined. &lt;code&gt;image&lt;/code&gt; is the image to pull. &lt;code&gt;ports&lt;/code&gt; maps a host port to a container port, written as &lt;code&gt;host:container&lt;/code&gt;. &lt;code&gt;volumes&lt;/code&gt; mounts a host path into the container, and the &lt;code&gt;:ro&lt;/code&gt; suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Linux Services with systemd</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/linux_services/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/linux_services/</guid>
+      <description>&lt;p&gt;systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.&lt;/p&gt;
+&lt;h3 id=&#34;a-simple-service-unit&#34;&gt;A simple service unit&lt;/h3&gt;
+&lt;p&gt;Create &lt;code&gt;/etc/systemd/system/my-backup.service&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-ini&#34; data-lang=&#34;ini&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Unit]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Description&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;My backup job&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Wants&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;After&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Service]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Type&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;oneshot&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;User&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;shivam&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;ExecStart&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;/usr/local/bin/my-backup.sh&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Install]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;WantedBy&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;multi-user.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;[Unit]&lt;/code&gt; holds the description and the ordering. &lt;code&gt;After=network-online.target&lt;/code&gt; starts this unit after the network is online, but by itself it does not pull that target in. &lt;code&gt;Wants=&lt;/code&gt; does that, so the two lines belong together.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Pandas Core Operations</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/pandas_core_operations/</link>
+      <pubDate>Sat, 25 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/pandas_core_operations/</guid>
+      <description>&lt;p&gt;Pandas is the standard Python library for data manipulation and analysis.&lt;/p&gt;
+&lt;h3 id=&#34;reading-data&#34;&gt;Reading Data&lt;/h3&gt;
+&lt;p&gt;Load data from a CSV file into a DataFrame.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; pandas &lt;span style=&#34;color:#66d9ef&#34;&gt;as&lt;/span&gt; pd
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;df &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; pd&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;read_csv(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;dataset.csv&amp;#39;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;exploring-data&#34;&gt;Exploring Data&lt;/h3&gt;
+&lt;p&gt;Basic methods to inspect the dataset.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;df&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;head()       &lt;span style=&#34;color:#75715e&#34;&gt;# View first 5 rows&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;df&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;info()       &lt;span style=&#34;color:#75715e&#34;&gt;# Summary of columns and data types&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;df&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;describe()   &lt;span style=&#34;color:#75715e&#34;&gt;# Statistical summary of numerical columns&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;filtering-data&#34;&gt;Filtering Data&lt;/h3&gt;
+&lt;p&gt;Extract specific rows based on conditions.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# Filter where age is greater than 30&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;filtered_df &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; df[df[&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;age&amp;#39;&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;30&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# Multiple conditions&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;filtered_df &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; df[(df[&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;age&amp;#39;&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;30&lt;/span&gt;) &lt;span style=&#34;color:#f92672&#34;&gt;&amp;amp;&lt;/span&gt; (df[&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;department&amp;#39;&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;==&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;Engineering&amp;#39;&lt;/span&gt;)]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;handling-missing-values&#34;&gt;Handling Missing Values&lt;/h3&gt;
+&lt;p&gt;Deal with &lt;code&gt;NaN&lt;/code&gt; values.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Python Virtual Environments</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/python_virtual_environments/</link>
+      <pubDate>Sat, 25 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/python_virtual_environments/</guid>
+      <description>&lt;p&gt;A virtual environment isolates Python dependencies for a specific project, preventing version conflicts across system-wide packages.&lt;/p&gt;
+&lt;h3 id=&#34;creating-a-virtual-environment&#34;&gt;Creating a Virtual Environment&lt;/h3&gt;
+&lt;p&gt;Use the built-in &lt;code&gt;venv&lt;/code&gt; module.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;python3 -m venv venv
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;activating-the-environment&#34;&gt;Activating the Environment&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;macOS/Linux:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;source venv/bin/activate
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Windows:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-cmd&#34; data-lang=&#34;cmd&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;venv\Scripts\activate
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;managing-dependencies&#34;&gt;Managing Dependencies&lt;/h3&gt;
+&lt;p&gt;Install packages using &lt;code&gt;pip&lt;/code&gt; and freeze them into a &lt;code&gt;requirements.txt&lt;/code&gt; file.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pip install numpy pandas
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pip freeze &amp;gt; requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;To install dependencies from a file:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;pip install -r requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;deactivating&#34;&gt;Deactivating&lt;/h3&gt;
+&lt;p&gt;Return to the global Python environment.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Self-Attention Mechanism</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/self_attention/</link>
+      <pubDate>Sat, 25 Apr 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/self_attention/</guid>
+      <description>&lt;p&gt;Self-attention is the core component of the Transformer architecture. It allows a model to weigh the importance of different words in an input sequence when processing a specific word.&lt;/p&gt;
+&lt;h3 id=&#34;how-it-works&#34;&gt;How it Works&lt;/h3&gt;
+&lt;p&gt;Instead of processing tokens sequentially (like RNNs), self-attention computes three vectors for each token:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Query (Q):&lt;/strong&gt; What I am looking for.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Key (K):&lt;/strong&gt; What I contain.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Value (V):&lt;/strong&gt; My actual content.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The attention score is calculated by taking the dot product of the Query of the current word with the Keys of all other words. This score dictates how much focus to place on other words&amp;rsquo; Values.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>GitHub</title>
       <link>https://dhamejanishivam.github.io/blogs/posts/second_blog/</link>
@@ -30,14 +155,9 @@
       <link>https://dhamejanishivam.github.io/blogs/posts/transformers/</link>
       <pubDate>Thu, 21 Aug 2025 00:00:00 +0000</pubDate>
       <guid>https://dhamejanishivam.github.io/blogs/posts/transformers/</guid>
-      <description>&lt;p&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;
-&lt;div style=&#39;display:flex;justify-content:center;align-items:center;&#39;&gt;
-&lt;h4 style=&#39;color:#eee;text-shadow:  -1px -1px 0 #222, /* Top-left shadow */
-            1px -1px 0 #222,  /* Top-right shadow */
-            -1px 1px 0 #222,  /* Bottom-left shadow */
-            1px 1px 0 #222&#39;&gt;Currently this blog is under progress, but hold tight;&lt;br&gt; It is coming soon&lt;/h4&gt;
-&lt;/div&gt;
-&lt;p&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;A Transformer is a neural network architecture introduced in the 2017 paper &amp;ldquo;Attention Is All You Need&amp;rdquo;. It processes a whole sequence at once instead of reading tokens one by one like an RNN. That parallelism made it practical to train much larger language models, and it is the base of most of them today.&lt;/p&gt;
+&lt;h3 id=&#34;the-main-pieces&#34;&gt;The main pieces&lt;/h3&gt;
+&lt;p&gt;Text is first split into tokens and turned into vectors called embeddings. Because the architecture has no recurrence, a positional vector is added so the model knows where each token sits in the sequence.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Prompt Engineering</title>
@@ -49,8 +169,8 @@
 &lt;h3 id=&#34;zero-shot-prompting&#34;&gt;Zero-shot prompting&lt;/h3&gt;
 &lt;p&gt;You just ask directly, with no example. The system figures it out from training. Works for simple tasks.&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# zero-shot prompt&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;prompt &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;Summarize the following text in one sentence: &lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Apple releases a new iPhone &lt;span style=&#34;color:#66d9ef&#34;&gt;with&lt;/span&gt; better battery life &lt;span style=&#34;color:#f92672&#34;&gt;and&lt;/span&gt; camera&lt;span style=&#34;color:#f92672&#34;&gt;.&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;prompt &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&amp;#34;&amp;#34;Summarize the following text in one sentence:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;Apple releases a new iPhone with better battery life and camera.&amp;#34;&amp;#34;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;one-shot-prompting&#34;&gt;One-shot prompting&lt;/h3&gt;
 &lt;p&gt;You give exactly one example along with the instruction. That single example guides the model.&lt;/p&gt;</description>
     </item>

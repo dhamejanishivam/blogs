@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="en" dir="auto" data-theme="auto">
 
 <head>
 	<meta name="generator" content="Hugo 0.148.2"><meta charset="utf-8">
@@ -11,7 +11,7 @@
 <meta name="description" content="Tech, growth, and personal notes from Shivam">
 <meta name="author" content="Shivam Dhamejani">
 <link rel="canonical" href="https://dhamejanishivam.github.io/blogs/">
-<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.8fe10233a706bc87f2e08b3cf97b8bd4c0a80f10675a143675d59212121037c0.css" integrity="sha256-j&#43;ECM6cGvIfy4Is8&#43;XuL1MCoDxBnWhQ2ddWSEhIQN8A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.efa0526b54731afcecdd4a24dbe4611ef4e552cb1dc29718d3f3ba1bcf6d152d.css" integrity="sha256-76BSa1RzGvzs3Uok2&#43;RhHvTlUssdwpcY0/O6G89tFS0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dhamejanishivam.github.io/blogs/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dhamejanishivam.github.io/blogs/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dhamejanishivam.github.io/blogs/favicon-32x32.png">
@@ -19,8 +19,8 @@
 <link rel="mask-icon" href="https://dhamejanishivam.github.io/blogs/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="https://dhamejanishivam.github.io/blogs/index.xml">
-<link rel="alternate" type="application/json" href="https://dhamejanishivam.github.io/blogs/index.json">
+<link rel="alternate" type="application/rss+xml" href="https://dhamejanishivam.github.io/blogs/index.xml" title="rss">
+<link rel="alternate" type="application/json" href="https://dhamejanishivam.github.io/blogs/index.json" title="json">
 <link rel="alternate" hreflang="en" href="https://dhamejanishivam.github.io/blogs/">
 <noscript>
     <style>
@@ -42,31 +42,42 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
-</noscript><meta property="og:url" content="https://dhamejanishivam.github.io/blogs/">
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<meta property="og:url" content="https://dhamejanishivam.github.io/blogs/">
   <meta property="og:site_name" content="Shivam’s Blog">
   <meta property="og:title" content="Shivam’s Blog">
   <meta property="og:description" content="Tech, growth, and personal notes from Shivam">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="en_us">
   <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Shivam’s Blog">
-<meta name="twitter:description" content="Tech, growth, and personal notes from Shivam">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shivam’s Blog">
+  <meta name="twitter:description" content="Tech, growth, and personal notes from Shivam">
 
 <script type="application/ld+json">
 {
@@ -82,31 +93,19 @@
 }
 </script>
 </head>
-
 <body class="list" id="top">
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
-    }
-
-</script>
-
-<header class="header">
-    <nav class="nav">
+    <header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="https://dhamejanishivam.github.io/blogs/" accesskey="h" title="Shivam’s Blog (Alt + H)">Shivam’s Blog</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -122,7 +121,7 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
+        <ul id="menu" class="menu">
             <li>
                 <a href="https://dhamejanishivam.github.io/blogs/posts/" title="Posts">
                     <span>Posts</span>
@@ -146,8 +145,10 @@
     <header class="entry-header">
         <h1>🥂 Hello folks, Welcome to my blog</h1>
     </header>
-    <div class="entry-content">
-        Here I try to share what I have learnt, or what I know, I will try to document it as much as possible
+    <div class="entry-content md-content">
+        
+        <p>Here I try to share what I have learnt, or what I know, I will try to document it as much as possible</p>
+
     </div>
     <footer class="entry-footer">
         <div class="social-icons" >
@@ -185,6 +186,101 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Cloudflare Tunnel Without a Public IP
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.
+What you need A domain added to Cloudflare. A server that can make outbound HTTPS connections. The service you want to publish listening locally, for example on localhost:8080. How a request reaches your server cloudflared runs on your server and opens outbound connections to Cloudflare’s edge. In the Zero Trust dashboard you create a tunnel and add a public hostname, for example app.example.com, pointing to http://localhost:8080. Cloudflare creates the DNS record for that hostname. A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to cloudflared. cloudflared forwards it to localhost:8080 on your server. The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Cloudflare Tunnel Without a Public IP" href="https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Docker Compose for Beginners
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Docker Compose runs a multi-container application from a single YAML file. Instead of typing long docker run commands every time, you describe the services once and start them together.
+A minimal Compose file Save this as docker-compose.yml in a directory that also contains a folder named html with an index.html file inside it:
+services: web: image: nginx:alpine ports: - &#34;8080:80&#34; volumes: - ./html:/usr/share/nginx/html:ro services is where each container is defined. image is the image to pull. ports maps a host port to a container port, written as host:container. volumes mounts a host path into the container, and the :ro suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Docker Compose for Beginners" href="https://dhamejanishivam.github.io/blogs/posts/docker_compose/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Linux Services with systemd
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.
+A simple service unit Create /etc/systemd/system/my-backup.service:
+[Unit] Description=My backup job Wants=network-online.target After=network-online.target [Service] Type=oneshot User=shivam ExecStart=/usr/local/bin/my-backup.sh [Install] WantedBy=multi-user.target [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Linux Services with systemd" href="https://dhamejanishivam.github.io/blogs/posts/linux_services/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Pandas Core Operations
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Pandas is the standard Python library for data manipulation and analysis.
+Reading Data Load data from a CSV file into a DataFrame.
+import pandas as pd df = pd.read_csv(&#39;dataset.csv&#39;) Exploring Data Basic methods to inspect the dataset.
+df.head() # View first 5 rows df.info() # Summary of columns and data types df.describe() # Statistical summary of numerical columns Filtering Data Extract specific rows based on conditions.
+# Filter where age is greater than 30 filtered_df = df[df[&#39;age&#39;] &gt; 30] # Multiple conditions filtered_df = df[(df[&#39;age&#39;] &gt; 30) &amp; (df[&#39;department&#39;] == &#39;Engineering&#39;)] Handling Missing Values Deal with NaN values.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-25 00:00:00 +0000 UTC'>April 25, 2026</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Pandas Core Operations" href="https://dhamejanishivam.github.io/blogs/posts/pandas_core_operations/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Python Virtual Environments
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>A virtual environment isolates Python dependencies for a specific project, preventing version conflicts across system-wide packages.
+Creating a Virtual Environment Use the built-in venv module.
+python3 -m venv venv Activating the Environment macOS/Linux:
+source venv/bin/activate Windows:
+venv\Scripts\activate Managing Dependencies Install packages using pip and freeze them into a requirements.txt file.
+pip install numpy pandas pip freeze &gt; requirements.txt To install dependencies from a file:
+pip install -r requirements.txt Deactivating Return to the global Python environment.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-25 00:00:00 +0000 UTC'>April 25, 2026</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Python Virtual Environments" href="https://dhamejanishivam.github.io/blogs/posts/python_virtual_environments/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Self-Attention Mechanism
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Self-attention is the core component of the Transformer architecture. It allows a model to weigh the importance of different words in an input sequence when processing a specific word.
+How it Works Instead of processing tokens sequentially (like RNNs), self-attention computes three vectors for each token:
+Query (Q): What I am looking for. Key (K): What I contain. Value (V): My actual content. The attention score is calculated by taking the dot product of the Query of the current word with the Keys of all other words. This score dictates how much focus to place on other words’ Values.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-04-25 00:00:00 +0000 UTC'>April 25, 2026</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Self-Attention Mechanism" href="https://dhamejanishivam.github.io/blogs/posts/self_attention/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">GitHub
     </h2>
   </header>
@@ -192,7 +288,7 @@
     <p>GitHub is a platform that allows software developers to store, share, and manage their code. It also enables collaboration with other developers. Some features of GitHub: You can upload your code and store it securely. You can host static websites directly from your repositories. You can share your code with other developers. Other developers can contribute to your repositories (if you allow it), and you can do the same for theirs. (These are just some of the features. GitHub is constantly adding more.)
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2025-08-21 00:00:00 +0000 UTC'>August 21, 2025</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;Shivam Dhamejani</footer>
+  <footer class="entry-footer"><span title='2025-08-21 00:00:00 +0000 UTC'>August 21, 2025</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
   <a class="entry-link" aria-label="post link to GitHub" href="https://dhamejanishivam.github.io/blogs/posts/second_blog/"></a>
 </article>
 
@@ -202,11 +298,11 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>
-Currently this blog is under progress, but hold tight;
-It is coming soon </p>
+    <p>A Transformer is a neural network architecture introduced in the 2017 paper “Attention Is All You Need”. It processes a whole sequence at once instead of reading tokens one by one like an RNN. That parallelism made it practical to train much larger language models, and it is the base of most of them today.
+The main pieces Text is first split into tokens and turned into vectors called embeddings. Because the architecture has no recurrence, a positional vector is added so the model knows where each token sits in the sequence.
+...</p>
   </div>
-  <footer class="entry-footer"><span title='2025-08-21 00:00:00 +0000 UTC'>August 21, 2025</span>&nbsp;·&nbsp;1 min&nbsp;·&nbsp;Shivam Dhamejani</footer>
+  <footer class="entry-footer"><span title='2025-08-21 00:00:00 +0000 UTC'>August 21, 2025</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
   <a class="entry-link" aria-label="post link to Transformers" href="https://dhamejanishivam.github.io/blogs/posts/transformers/"></a>
 </article>
 
@@ -218,33 +314,40 @@ It is coming soon </p>
   <div class="entry-content">
     <p>Prompt engineering is about wording your requests so the model actually does what you want. Here’s the simplest breakdown of the main types with examples.
 Types of prompting Zero-shot prompting You just ask directly, with no example. The system figures it out from training. Works for simple tasks.
-# zero-shot prompt prompt = &#34;Summarize the following text in one sentence: Apple releases a new iPhone with better battery life and camera.&#34; One-shot prompting You give exactly one example along with the instruction. That single example guides the model.
+# zero-shot prompt prompt = &#34;&#34;&#34;Summarize the following text in one sentence: Apple releases a new iPhone with better battery life and camera.&#34;&#34;&#34; One-shot prompting You give exactly one example along with the instruction. That single example guides the model.
 ...</p>
   </div>
-  <footer class="entry-footer"><span title='2025-08-17 00:00:00 +0000 UTC'>August 17, 2025</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;Shivam Dhamejani</footer>
+  <footer class="entry-footer"><span title='2025-08-17 00:00:00 +0000 UTC'>August 17, 2025</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
   <a class="entry-link" aria-label="post link to Prompt Engineering" href="https://dhamejanishivam.github.io/blogs/posts/prompt_engineering/"></a>
 </article>
     </main>
     
 <footer class="footer">
-        <span>&copy; 2025 <a href="https://dhamejanishivam.github.io/blogs/">Shivam’s Blog</a></span> · 
+        <span>&copy; 2026 <a href="https://dhamejanishivam.github.io/blogs/">Shivam’s Blog</a></span> · 
 
-    <span>Inspired by 
-        <a href="https://lilianweng.github.io/">
-        Lilian Weng
-        </a>
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
         menu.onscroll = function () {
             localStorage.setItem("menu-scroll-position", menu.scrollLeft);
         }
@@ -271,25 +374,25 @@ Types of prompting Zero-shot prompting You just ask directly, with no example. T
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
+    var toplink = document.getElementById("top-link");
     window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
         } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+            toplink.classList.add("hidden");
         }
     };
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
