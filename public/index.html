@@ -11,7 +11,7 @@
 <meta name="description" content="Tech, growth, and personal notes from Shivam">
 <meta name="author" content="Shivam Dhamejani">
 <link rel="canonical" href="https://dhamejanishivam.github.io/blogs/">
-<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.efa0526b54731afcecdd4a24dbe4611ef4e552cb1dc29718d3f3ba1bcf6d152d.css" integrity="sha256-76BSa1RzGvzs3Uok2&#43;RhHvTlUssdwpcY0/O6G89tFS0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.e0d64e08bf68265151090df2985595fbe0570609654f7ba97bf52c5131140836.css" integrity="sha256-4NZOCL9oJlFRCQ3ymFWV&#43;&#43;BXBgllT3upe/UsUTEUCDY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dhamejanishivam.github.io/blogs/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dhamejanishivam.github.io/blogs/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dhamejanishivam.github.io/blogs/favicon-32x32.png">
@@ -186,50 +186,6 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
-    <h2 class="entry-hint-parent">Cloudflare Tunnel Without a Public IP
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.
-What you need A domain added to Cloudflare. A server that can make outbound HTTPS connections. The service you want to publish listening locally, for example on localhost:8080. How a request reaches your server cloudflared runs on your server and opens outbound connections to Cloudflare’s edge. In the Zero Trust dashboard you create a tunnel and add a public hostname, for example app.example.com, pointing to http://localhost:8080. Cloudflare creates the DNS record for that hostname. A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to cloudflared. cloudflared forwards it to localhost:8080 on your server. The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
-  <a class="entry-link" aria-label="post link to Cloudflare Tunnel Without a Public IP" href="https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Docker Compose for Beginners
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Docker Compose runs a multi-container application from a single YAML file. Instead of typing long docker run commands every time, you describe the services once and start them together.
-A minimal Compose file Save this as docker-compose.yml in a directory that also contains a folder named html with an index.html file inside it:
-services: web: image: nginx:alpine ports: - &#34;8080:80&#34; volumes: - ./html:/usr/share/nginx/html:ro services is where each container is defined. image is the image to pull. ports maps a host port to a container port, written as host:container. volumes mounts a host path into the container, and the :ro suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
-  <a class="entry-link" aria-label="post link to Docker Compose for Beginners" href="https://dhamejanishivam.github.io/blogs/posts/docker_compose/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Linux Services with systemd
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.
-A simple service unit Create /etc/systemd/system/my-backup.service:
-[Unit] Description=My backup job Wants=network-online.target After=network-online.target [Service] Type=oneshot User=shivam ExecStart=/usr/local/bin/my-backup.sh [Install] WantedBy=multi-user.target [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
-  <a class="entry-link" aria-label="post link to Linux Services with systemd" href="https://dhamejanishivam.github.io/blogs/posts/linux_services/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
     <h2 class="entry-hint-parent">Pandas Core Operations
     </h2>
   </header>
@@ -277,6 +233,50 @@ Query (Q): What I am looking for. Key (K): What I contain. Value (V): My actual 
   </div>
   <footer class="entry-footer"><span title='2026-04-25 00:00:00 +0000 UTC'>April 25, 2026</span>&nbsp;·&nbsp;<span>1 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
   <a class="entry-link" aria-label="post link to Self-Attention Mechanism" href="https://dhamejanishivam.github.io/blogs/posts/self_attention/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Cloudflare Tunnel Without a Public IP
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.
+What you need A domain added to Cloudflare. A server that can make outbound HTTPS connections. The service you want to publish listening locally, for example on localhost:8080. How a request reaches your server cloudflared runs on your server and opens outbound connections to Cloudflare’s edge. In the Zero Trust dashboard you create a tunnel and add a public hostname, for example app.example.com, pointing to http://localhost:8080. Cloudflare creates the DNS record for that hostname. A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to cloudflared. cloudflared forwards it to localhost:8080 on your server. The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2026-02-22 00:00:00 +0000 UTC'>February 22, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Cloudflare Tunnel Without a Public IP" href="https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Docker Compose for Beginners
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Docker Compose runs a multi-container application from a single YAML file. Instead of typing long docker run commands every time, you describe the services once and start them together.
+A minimal Compose file Save this as docker-compose.yml in a directory that also contains a folder named html with an index.html file inside it:
+services: web: image: nginx:alpine ports: - &#34;8080:80&#34; volumes: - ./html:/usr/share/nginx/html:ro services is where each container is defined. image is the image to pull. ports maps a host port to a container port, written as host:container. volumes mounts a host path into the container, and the :ro suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2025-12-09 00:00:00 +0000 UTC'>December 9, 2025</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Docker Compose for Beginners" href="https://dhamejanishivam.github.io/blogs/posts/docker_compose/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Linux Services with systemd
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.
+A simple service unit Create /etc/systemd/system/my-backup.service:
+[Unit] Description=My backup job Wants=network-online.target After=network-online.target [Service] Type=oneshot User=shivam ExecStart=/usr/local/bin/my-backup.sh [Install] WantedBy=multi-user.target [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.
+...</p>
+  </div>
+  <footer class="entry-footer"><span title='2025-11-18 00:00:00 +0000 UTC'>November 18, 2025</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span></footer>
+  <a class="entry-link" aria-label="post link to Linux Services with systemd" href="https://dhamejanishivam.github.io/blogs/posts/linux_services/"></a>
 </article>
 
 <article class="post-entry"> 

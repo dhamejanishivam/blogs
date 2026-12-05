@@ -25,7 +25,7 @@ cloudflared forwards it to localhost:8080 on your server.
 The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.">
 <meta name="author" content="Shivam Dhamejani">
 <link rel="canonical" href="https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/">
-<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.efa0526b54731afcecdd4a24dbe4611ef4e552cb1dc29718d3f3ba1bcf6d152d.css" integrity="sha256-76BSa1RzGvzs3Uok2&#43;RhHvTlUssdwpcY0/O6G89tFS0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.e0d64e08bf68265151090df2985595fbe0570609654f7ba97bf52c5131140836.css" integrity="sha256-4NZOCL9oJlFRCQ3ymFWV&#43;&#43;BXBgllT3upe/UsUTEUCDY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dhamejanishivam.github.io/blogs/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dhamejanishivam.github.io/blogs/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dhamejanishivam.github.io/blogs/favicon-32x32.png">
@@ -88,8 +88,8 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+    <meta property="article:published_time" content="2026-02-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-02-22T00:00:00+00:00">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Cloudflare Tunnel Without a Public IP">
@@ -127,11 +127,11 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
   "keywords": [
     
   ],
-  "articleBody": "Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.\nWhat you need A domain added to Cloudflare. A server that can make outbound HTTPS connections. The service you want to publish listening locally, for example on localhost:8080. How a request reaches your server cloudflared runs on your server and opens outbound connections to Cloudflare’s edge. In the Zero Trust dashboard you create a tunnel and add a public hostname, for example app.example.com, pointing to http://localhost:8080. Cloudflare creates the DNS record for that hostname. A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to cloudflared. cloudflared forwards it to localhost:8080 on your server. The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.\nRunning cloudflared with Docker docker run -d --name cloudflared --restart unless-stopped \\ cloudflare/cloudflared:latest \\ tunnel --no-autoupdate run --token Create the tunnel in Zero Trust, under Networks -\u003e Tunnels, and copy the token from the tunnel page. The token is a secret: anyone who has it can connect to your tunnel. Do not put it in a public repository or paste it into a screenshot.\nWith a Compose file, pass it as an environment variable or mount a config file instead of writing it directly into the file.\nAdding a public hostname On the tunnel page, open the Public Hostname tab and add a new one:\nSubdomain: app Domain: example.com Service type: HTTP URL: localhost:8080 Save it. Cloudflare adds the DNS record and the hostname starts working once the tunnel shows as healthy.\nKeeping the origin private Bind the service to 127.0.0.1 where possible. If it has to listen on all interfaces, limit access at the firewall so only the tunnel path is reachable from outside.\nUse Cloudflare Access if only certain people should open an admin page. It checks identity before the request ever reaches your server.\nIf a path is public, make sure it is really safe to expose. A dashboard with no login becomes an open dashboard the moment it has a hostname.\nChecking that it works docker logs cloudflared curl -I https://app.example.com Healthy tunnels log registered connections. If the hostname returns a Cloudflare error page, check the tunnel status first, then the service URL in the Public Hostname settings, and finally that the local service is actually listening on the port you entered.\nOne detail that catches people out: localhost in the service URL means localhost on the machine running cloudflared. If cloudflared runs in a container, localhost points at that container, not the host. Use the host’s LAN address or run the container with host networking in that case.\nReferences [1] . Cloudflare : Cloudflare Tunnel documentation\n[2] . Cloudflare : Run a tunnel with Docker\n[3] . Cloudflare : Cloudflare Access\n",
-  "wordCount" : "513",
+  "articleBody": "Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.\nWhat you need A domain added to Cloudflare. A server that can make outbound HTTPS connections. The service you want to publish listening locally, for example on localhost:8080. How a request reaches your server cloudflared runs on your server and opens outbound connections to Cloudflare’s edge. In the Zero Trust dashboard you create a tunnel and add a public hostname, for example app.example.com, pointing to http://localhost:8080. Cloudflare creates the DNS record for that hostname. A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to cloudflared. cloudflared forwards it to localhost:8080 on your server. The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.\nRunning cloudflared with Docker docker run -d --name cloudflared --restart unless-stopped \\ cloudflare/cloudflared:latest \\ tunnel --no-autoupdate run --token Create the tunnel in Zero Trust, under Networks -\u003e Tunnels, and copy the token from the tunnel page. The token is a secret: anyone who has it can connect to your tunnel. Do not put it in a public repository or paste it into a screenshot.\nWith a Compose file, pass it as an environment variable or mount a config file instead of writing it directly into the file.\nToken or config file A tunnel can be managed in two ways. With a token, as above, the routes live in the Cloudflare dashboard and the container only needs that one value. With a locally managed tunnel, you create it with cloudflared tunnel create , keep a config.yml and a credentials file on the server, and define the routes there.\nThe token approach is simpler for one server and a handful of services. The config file approach suits people who keep their routing rules in version control. Both the token and the credentials file are secrets.\nAdding a public hostname On the tunnel page, open the Public Hostname tab and add a new one:\nSubdomain: app Domain: example.com Service type: HTTP URL: localhost:8080 Save it. Cloudflare adds the DNS record and the hostname starts working once the tunnel shows as healthy.\nServing more than one service One tunnel can carry many hostnames. Add each one separately and point each at a different local port:\nPublic hostname Local service app.example.com http://localhost:8080 files.example.com http://localhost:8081 music.example.com http://localhost:4533 Cloudflare routes each request based on the hostname the visitor used. You do not need a second tunnel for each application.\nKeeping the origin private Bind the service to 127.0.0.1 where possible. If it has to listen on all interfaces, limit access at the firewall so only the tunnel path is reachable from outside.\nUse Cloudflare Access if only certain people should open an admin page. It checks identity before the request ever reaches your server.\nIf a path is public, make sure it is really safe to expose. A dashboard with no login becomes an open dashboard the moment it has a hostname.\nA VPN gives a device access to a whole network. A tunnel publishes named services to anyone on the internet, or to a chosen group with Access. Pick the smallest exposure that does the job.\nChecking that it works docker logs cloudflared curl -I https://app.example.com Healthy tunnels log registered connections. If the hostname returns a Cloudflare error page, check the tunnel status first, then the service URL in the Public Hostname settings, and finally that the local service is actually listening on the port you entered.\nOne detail that catches people out: localhost in the service URL means localhost on the machine running cloudflared. If cloudflared runs in a container, localhost points at that container, not the host. Use the host’s LAN address or run the container with host networking in that case.\nCommon failure patterns The tunnel shows as DOWN: check the container logs and confirm the token belongs to that tunnel. A Cloudflare error page appears: the hostname exists but no healthy tunnel is serving it. A 502 or 504 appears: the hostname is correct, but the origin is unreachable or the app is not listening. It works on the server but not through the hostname: the port in Public Hostname does not match the port the app uses. References [1] . Cloudflare : Cloudflare Tunnel documentation\n[2] . Cloudflare : Run a tunnel with Docker\n[3] . Cloudflare : Cloudflare Access\n",
+  "wordCount" : "776",
   "inLanguage": "en",
-  "datePublished": "2026-12-05T00:00:00Z",
-  "dateModified": "2026-12-05T00:00:00Z",
+  "datePublished": "2026-02-22T00:00:00Z",
+  "dateModified": "2026-02-22T00:00:00Z",
   "author":{
     "@type": "Person",
     "name": "Shivam Dhamejani"
@@ -212,7 +212,7 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
     <h1 class="post-title entry-hint-parent">
       Cloudflare Tunnel Without a Public IP
     </h1>
-    <div class="post-meta"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span>
+    <div class="post-meta"><span title='2026-02-22 00:00:00 +0000 UTC'>February 22, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span>
 
 </div>
   </header> 
@@ -238,6 +238,9 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
 </span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  tunnel --no-autoupdate run --token &lt;TOKEN&gt;
 </span></span></code></pre></div><p>Create the tunnel in Zero Trust, under Networks -&gt; Tunnels, and copy the token from the tunnel page. The token is a secret: anyone who has it can connect to your tunnel. Do not put it in a public repository or paste it into a screenshot.</p>
 <p>With a Compose file, pass it as an environment variable or mount a config file instead of writing it directly into the file.</p>
+<h3 id="token-or-config-file">Token or config file<a hidden class="anchor" aria-hidden="true" href="#token-or-config-file">#</a></h3>
+<p>A tunnel can be managed in two ways. With a token, as above, the routes live in the Cloudflare dashboard and the container only needs that one value. With a locally managed tunnel, you create it with <code>cloudflared tunnel create &lt;name&gt;</code>, keep a <code>config.yml</code> and a credentials file on the server, and define the routes there.</p>
+<p>The token approach is simpler for one server and a handful of services. The config file approach suits people who keep their routing rules in version control. Both the token and the credentials file are secrets.</p>
 <h3 id="adding-a-public-hostname">Adding a public hostname<a hidden class="anchor" aria-hidden="true" href="#adding-a-public-hostname">#</a></h3>
 <p>On the tunnel page, open the Public Hostname tab and add a new one:</p>
 <ul>
@@ -247,15 +250,48 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
 <li>URL: <code>localhost:8080</code></li>
 </ul>
 <p>Save it. Cloudflare adds the DNS record and the hostname starts working once the tunnel shows as healthy.</p>
+<h3 id="serving-more-than-one-service">Serving more than one service<a hidden class="anchor" aria-hidden="true" href="#serving-more-than-one-service">#</a></h3>
+<p>One tunnel can carry many hostnames. Add each one separately and point each at a different local port:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Public hostname</th>
+          <th>Local service</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>app.example.com</code></td>
+          <td><code>http://localhost:8080</code></td>
+      </tr>
+      <tr>
+          <td><code>files.example.com</code></td>
+          <td><code>http://localhost:8081</code></td>
+      </tr>
+      <tr>
+          <td><code>music.example.com</code></td>
+          <td><code>http://localhost:4533</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>Cloudflare routes each request based on the hostname the visitor used. You do not need a second tunnel for each application.</p>
 <h3 id="keeping-the-origin-private">Keeping the origin private<a hidden class="anchor" aria-hidden="true" href="#keeping-the-origin-private">#</a></h3>
 <p>Bind the service to <code>127.0.0.1</code> where possible. If it has to listen on all interfaces, limit access at the firewall so only the tunnel path is reachable from outside.</p>
 <p>Use Cloudflare Access if only certain people should open an admin page. It checks identity before the request ever reaches your server.</p>
 <p>If a path is public, make sure it is really safe to expose. A dashboard with no login becomes an open dashboard the moment it has a hostname.</p>
+<p>A VPN gives a device access to a whole network. A tunnel publishes named services to anyone on the internet, or to a chosen group with Access. Pick the smallest exposure that does the job.</p>
 <h3 id="checking-that-it-works">Checking that it works<a hidden class="anchor" aria-hidden="true" href="#checking-that-it-works">#</a></h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker logs cloudflared
 </span></span><span style="display:flex;"><span>curl -I https://app.example.com
 </span></span></code></pre></div><p>Healthy tunnels log registered connections. If the hostname returns a Cloudflare error page, check the tunnel status first, then the service URL in the Public Hostname settings, and finally that the local service is actually listening on the port you entered.</p>
 <p>One detail that catches people out: <code>localhost</code> in the service URL means localhost <strong>on the machine running cloudflared</strong>. If <code>cloudflared</code> runs in a container, <code>localhost</code> points at that container, not the host. Use the host&rsquo;s LAN address or run the container with host networking in that case.</p>
+<h3 id="common-failure-patterns">Common failure patterns<a hidden class="anchor" aria-hidden="true" href="#common-failure-patterns">#</a></h3>
+<ul>
+<li>The tunnel shows as DOWN: check the container logs and confirm the token belongs to that tunnel.</li>
+<li>A Cloudflare error page appears: the hostname exists but no healthy tunnel is serving it.</li>
+<li>A 502 or 504 appears: the hostname is correct, but the origin is unreachable or the app is not listening.</li>
+<li>It works on the server but not through the hostname: the port in Public Hostname does not match the port the app uses.</li>
+</ul>
 <h2 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h2>
 <p>[1] . Cloudflare : <a href='https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/'>Cloudflare Tunnel documentation</a></p>
 <p>[2] . Cloudflare : <a href='https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/deploy-tunnels/deployment-guides/docker/'>Run a tunnel with Docker</a></p>
@@ -268,6 +304,10 @@ What you need A domain added to Cloudflare. A server that can make outbound HTTP
     <ul class="post-tags">
     </ul>
 <nav class="paginav">
+  <a class="prev" href="https://dhamejanishivam.github.io/blogs/posts/self_attention/">
+    <span class="title">« Prev</span>
+    <span>Self-Attention Mechanism</span>
+  </a>
   <a class="next" href="https://dhamejanishivam.github.io/blogs/posts/docker_compose/">
     <span class="title">Next »</span>
     <span>Docker Compose for Beginners</span>

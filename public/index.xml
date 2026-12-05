@@ -6,69 +6,8 @@
     <description>Recent content on Shivam’s Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 25 Apr 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://dhamejanishivam.github.io/blogs/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Cloudflare Tunnel Without a Public IP</title>
-      <link>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</link>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</guid>
-      <description>&lt;p&gt;Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.&lt;/p&gt;
-&lt;h3 id=&#34;what-you-need&#34;&gt;What you need&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;A domain added to Cloudflare.&lt;/li&gt;
-&lt;li&gt;A server that can make outbound HTTPS connections.&lt;/li&gt;
-&lt;li&gt;The service you want to publish listening locally, for example on &lt;code&gt;localhost:8080&lt;/code&gt;.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;how-a-request-reaches-your-server&#34;&gt;How a request reaches your server&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; runs on your server and opens outbound connections to Cloudflare&amp;rsquo;s edge.&lt;/li&gt;
-&lt;li&gt;In the Zero Trust dashboard you create a tunnel and add a public hostname, for example &lt;code&gt;app.example.com&lt;/code&gt;, pointing to &lt;code&gt;http://localhost:8080&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;Cloudflare creates the DNS record for that hostname.&lt;/li&gt;
-&lt;li&gt;A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to &lt;code&gt;cloudflared&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; forwards it to &lt;code&gt;localhost:8080&lt;/code&gt; on your server.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Docker Compose for Beginners</title>
-      <link>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</link>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</guid>
-      <description>&lt;p&gt;Docker Compose runs a multi-container application from a single YAML file. Instead of typing long &lt;code&gt;docker run&lt;/code&gt; commands every time, you describe the services once and start them together.&lt;/p&gt;
-&lt;h3 id=&#34;a-minimal-compose-file&#34;&gt;A minimal Compose file&lt;/h3&gt;
-&lt;p&gt;Save this as &lt;code&gt;docker-compose.yml&lt;/code&gt; in a directory that also contains a folder named &lt;code&gt;html&lt;/code&gt; with an &lt;code&gt;index.html&lt;/code&gt; file inside it:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;services&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;web&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;nginx:alpine&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;8080:80&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;./html:/usr/share/nginx/html:ro&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;services&lt;/code&gt; is where each container is defined. &lt;code&gt;image&lt;/code&gt; is the image to pull. &lt;code&gt;ports&lt;/code&gt; maps a host port to a container port, written as &lt;code&gt;host:container&lt;/code&gt;. &lt;code&gt;volumes&lt;/code&gt; mounts a host path into the container, and the &lt;code&gt;:ro&lt;/code&gt; suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Linux Services with systemd</title>
-      <link>https://dhamejanishivam.github.io/blogs/posts/linux_services/</link>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://dhamejanishivam.github.io/blogs/posts/linux_services/</guid>
-      <description>&lt;p&gt;systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.&lt;/p&gt;
-&lt;h3 id=&#34;a-simple-service-unit&#34;&gt;A simple service unit&lt;/h3&gt;
-&lt;p&gt;Create &lt;code&gt;/etc/systemd/system/my-backup.service&lt;/code&gt;:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-ini&#34; data-lang=&#34;ini&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Unit]&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Description&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;My backup job&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Wants&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;After&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Service]&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Type&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;oneshot&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;User&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;shivam&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;ExecStart&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;/usr/local/bin/my-backup.sh&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Install]&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;WantedBy&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;multi-user.target&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;[Unit]&lt;/code&gt; holds the description and the ordering. &lt;code&gt;After=network-online.target&lt;/code&gt; starts this unit after the network is online, but by itself it does not pull that target in. &lt;code&gt;Wants=&lt;/code&gt; does that, so the two lines belong together.&lt;/p&gt;</description>
-    </item>
     <item>
       <title>Pandas Core Operations</title>
       <link>https://dhamejanishivam.github.io/blogs/posts/pandas_core_operations/</link>
@@ -132,6 +71,67 @@
 &lt;li&gt;&lt;strong&gt;Value (V):&lt;/strong&gt; My actual content.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;The attention score is calculated by taking the dot product of the Query of the current word with the Keys of all other words. This score dictates how much focus to place on other words&amp;rsquo; Values.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Cloudflare Tunnel Without a Public IP</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</link>
+      <pubDate>Sun, 22 Feb 2026 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/cloudflare_tunnel/</guid>
+      <description>&lt;p&gt;Some home connections do not give you a public IPv4 address. The router has a private address on the ISP side, so port forwarding can never reach your server. Cloudflare Tunnel solves this by having the server connect out to Cloudflare. Traffic then comes back through that connection, and no inbound port has to be opened.&lt;/p&gt;
+&lt;h3 id=&#34;what-you-need&#34;&gt;What you need&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;A domain added to Cloudflare.&lt;/li&gt;
+&lt;li&gt;A server that can make outbound HTTPS connections.&lt;/li&gt;
+&lt;li&gt;The service you want to publish listening locally, for example on &lt;code&gt;localhost:8080&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;how-a-request-reaches-your-server&#34;&gt;How a request reaches your server&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; runs on your server and opens outbound connections to Cloudflare&amp;rsquo;s edge.&lt;/li&gt;
+&lt;li&gt;In the Zero Trust dashboard you create a tunnel and add a public hostname, for example &lt;code&gt;app.example.com&lt;/code&gt;, pointing to &lt;code&gt;http://localhost:8080&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Cloudflare creates the DNS record for that hostname.&lt;/li&gt;
+&lt;li&gt;A visitor opens the hostname. Cloudflare sends the request down the existing tunnel to &lt;code&gt;cloudflared&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;cloudflared&lt;/code&gt; forwards it to &lt;code&gt;localhost:8080&lt;/code&gt; on your server.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The connection is always initiated from your side. There is no need for a public IP, port forwarding, or a VPN for visitors.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Docker Compose for Beginners</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</link>
+      <pubDate>Tue, 09 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/docker_compose/</guid>
+      <description>&lt;p&gt;Docker Compose runs a multi-container application from a single YAML file. Instead of typing long &lt;code&gt;docker run&lt;/code&gt; commands every time, you describe the services once and start them together.&lt;/p&gt;
+&lt;h3 id=&#34;a-minimal-compose-file&#34;&gt;A minimal Compose file&lt;/h3&gt;
+&lt;p&gt;Save this as &lt;code&gt;docker-compose.yml&lt;/code&gt; in a directory that also contains a folder named &lt;code&gt;html&lt;/code&gt; with an &lt;code&gt;index.html&lt;/code&gt; file inside it:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;services&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;web&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;nginx:alpine&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;8080:80&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;./html:/usr/share/nginx/html:ro&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;services&lt;/code&gt; is where each container is defined. &lt;code&gt;image&lt;/code&gt; is the image to pull. &lt;code&gt;ports&lt;/code&gt; maps a host port to a container port, written as &lt;code&gt;host:container&lt;/code&gt;. &lt;code&gt;volumes&lt;/code&gt; mounts a host path into the container, and the &lt;code&gt;:ro&lt;/code&gt; suffix makes it read-only. Relative paths are resolved from the location of the Compose file, not from the directory where you run the command.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Linux Services with systemd</title>
+      <link>https://dhamejanishivam.github.io/blogs/posts/linux_services/</link>
+      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://dhamejanishivam.github.io/blogs/posts/linux_services/</guid>
+      <description>&lt;p&gt;systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.&lt;/p&gt;
+&lt;h3 id=&#34;a-simple-service-unit&#34;&gt;A simple service unit&lt;/h3&gt;
+&lt;p&gt;Create &lt;code&gt;/etc/systemd/system/my-backup.service&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-ini&#34; data-lang=&#34;ini&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Unit]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Description&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;My backup job&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Wants&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;After&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;network-online.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Service]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Type&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;oneshot&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;User&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;shivam&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;ExecStart&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;/usr/local/bin/my-backup.sh&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;[Install]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;WantedBy&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;multi-user.target&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;[Unit]&lt;/code&gt; holds the description and the ordering. &lt;code&gt;After=network-online.target&lt;/code&gt; starts this unit after the network is online, but by itself it does not pull that target in. &lt;code&gt;Wants=&lt;/code&gt; does that, so the two lines belong together.&lt;/p&gt;</description>
     </item>
     <item>
       <title>About</title>

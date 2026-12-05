@@ -25,7 +25,7 @@ WantedBy=multi-user.target
 [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.">
 <meta name="author" content="Shivam Dhamejani">
 <link rel="canonical" href="https://dhamejanishivam.github.io/blogs/posts/linux_services/">
-<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.efa0526b54731afcecdd4a24dbe4611ef4e552cb1dc29718d3f3ba1bcf6d152d.css" integrity="sha256-76BSa1RzGvzs3Uok2&#43;RhHvTlUssdwpcY0/O6G89tFS0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blogs/assets/css/stylesheet.e0d64e08bf68265151090df2985595fbe0570609654f7ba97bf52c5131140836.css" integrity="sha256-4NZOCL9oJlFRCQ3ymFWV&#43;&#43;BXBgllT3upe/UsUTEUCDY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dhamejanishivam.github.io/blogs/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dhamejanishivam.github.io/blogs/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dhamejanishivam.github.io/blogs/favicon-32x32.png">
@@ -89,8 +89,8 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+    <meta property="article:published_time" content="2025-11-18T00:00:00+00:00">
+    <meta property="article:modified_time" content="2025-11-18T00:00:00+00:00">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Linux Services with systemd">
@@ -129,11 +129,11 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
   "keywords": [
     
   ],
-  "articleBody": "systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.\nA simple service unit Create /etc/systemd/system/my-backup.service:\n[Unit] Description=My backup job Wants=network-online.target After=network-online.target [Service] Type=oneshot User=shivam ExecStart=/usr/local/bin/my-backup.sh [Install] WantedBy=multi-user.target [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.\n[Service] describes the process. Type=oneshot is for a command that finishes and exits, such as a backup script. A long-running program normally uses the default Type=simple.\n[Install] tells systemd when the unit should start during boot. WantedBy=multi-user.target means normal multi-user startup.\nUse absolute paths in ExecStart. systemd does not run a shell, so pipes and redirects need to be wrapped, for example ExecStart=/bin/sh -c '...'.\nStarting and checking the service sudo systemctl daemon-reload sudo systemctl enable --now my-backup.service systemctl status my-backup.service sudo systemctl restart my-backup.service sudo systemctl disable --now my-backup.service Run daemon-reload after you edit a unit file, otherwise systemd still uses the old version. enable --now enables the unit at boot and starts it immediately.\nTimers instead of cron A timer is a unit with a .timer name that triggers the service with the same base name. Create /etc/systemd/system/my-backup.timer:\n[Unit] Description=Run the backup every day [Timer] OnCalendar=*-*-* 05:00:00 Persistent=true [Install] WantedBy=timers.target sudo systemctl enable --now my-backup.timer systemctl list-timers OnCalendar uses the form weekday year-month-day hour:minute:second, and * means any value. Persistent=true runs the job once at boot if the machine was off when it was due. Use systemctl list-timers to see the next run and the last result.\nFor a scheduled job, enable the timer and not the service. The timer starts the service when it is due.\nReading logs journalctl -u my-backup.service -f journalctl -u my-backup.service --since today journalctl -u my-backup.service -n 50 --no-pager -u filters by unit and -f follows new lines. Logs are collected by journald, so the script does not need to write its own log file unless you want one.\nConfiguration and environment Do not export variables in the shell that starts the service. Put them in a file and point the unit at it:\n[Service] EnvironmentFile=/etc/my-backup.env ExecStart=/usr/local/bin/my-backup.sh Keep that file readable only by the user who runs the service. Reload and restart after changing it.\nCommon mistakes Forgetting daemon-reload after an edit. Using a relative path in ExecStart. Expecting shell syntax to work without /bin/sh -c. Enabling both the timer and the service for a scheduled job. Leaving Wants=network-online.target out when the job needs the network. References [1] . systemd : systemd.service manual\n[2] . systemd : systemd.timer manual\n[3] . Arch Linux : systemd timers guide\n",
-  "wordCount" : "466",
+  "articleBody": "systemd starts, stops and supervises processes on most modern Linux distributions. A unit file describes what should run and how. Once you know the shape of that file, managing a background job is the same on almost every distribution.\nA simple service unit Create /etc/systemd/system/my-backup.service:\n[Unit] Description=My backup job Wants=network-online.target After=network-online.target [Service] Type=oneshot User=shivam ExecStart=/usr/local/bin/my-backup.sh [Install] WantedBy=multi-user.target [Unit] holds the description and the ordering. After=network-online.target starts this unit after the network is online, but by itself it does not pull that target in. Wants= does that, so the two lines belong together.\n[Service] describes the process. Type=oneshot is for a command that finishes and exits, such as a backup script. A long-running program normally uses the default Type=simple.\n[Install] tells systemd when the unit should start during boot. WantedBy=multi-user.target means normal multi-user startup.\nUse absolute paths in ExecStart. systemd does not run a shell, so pipes and redirects need to be wrapped, for example ExecStart=/bin/sh -c '...'.\nStarting and checking the service sudo systemctl daemon-reload sudo systemctl enable --now my-backup.service systemctl status my-backup.service systemctl cat my-backup.service systemctl is-active my-backup.service systemctl is-enabled my-backup.service sudo systemctl restart my-backup.service sudo systemctl disable --now my-backup.service Run daemon-reload after you edit a unit file, otherwise systemd still uses the old version. enable --now enables the unit at boot and starts it immediately. cat shows the unit file as systemd reads it, including any drop-in overrides.\nRestarting a long-running process For a daemon that should stay up, a restart policy belongs in the [Service] section:\n[Service] Type=simple ExecStart=/usr/bin/my-daemon Restart=on-failure RestartSec=5s Restart=on-failure restarts after a non-zero exit. Restart=always also restarts after a clean exit, which is useful for a service that is meant to run forever. systemd does not restart a unit you deliberately stopped with systemctl stop.\nTimers instead of cron A timer is a unit with a .timer name that triggers the service with the same base name. Create /etc/systemd/system/my-backup.timer:\n[Unit] Description=Run the backup every day [Timer] OnCalendar=*-*-* 05:00:00 Persistent=true [Install] WantedBy=timers.target sudo systemctl enable --now my-backup.timer systemctl list-timers OnCalendar uses the form weekday year-month-day hour:minute:second, and * means any value. Persistent=true runs the job once at boot if the machine was off when it was due. Use systemctl list-timers to see the next run and the last result.\nFor a scheduled job, enable the timer and not the service. The timer starts the service when it is due.\nOnCalendar follows the clock. For an interval relative to an event, use OnBootSec=20min for twenty minutes after boot or OnUnitActiveSec=10min for ten minutes after the last run. AccuracySec controls how loosely systemd may treat the time; a wider value lets the system group wakeups.\nA small amount of sandboxing A service does not need access to the whole machine. A few directives cover the common cases:\n[Service] ExecStart=/usr/local/bin/my-backup.sh NoNewPrivileges=true PrivateTmp=true ProtectSystem=strict ReadWritePaths=/var/lib/myapp NoNewPrivileges=true stops the process from gaining privileges through setuid binaries. PrivateTmp=true gives it a private /tmp. ProtectSystem=strict mounts most of the filesystem read-only, and ReadWritePaths opens the specific directories the job needs to write. Add only what the service actually needs; start small and check the logs.\nReading logs journalctl -u my-backup.service -f journalctl -u my-backup.service --since today journalctl -u my-backup.service -n 50 --no-pager -u filters by unit and -f follows new lines. Logs are collected by journald, so the script does not need to write its own log file unless you want one.\nConfiguration and environment Do not export variables in the shell that starts the service. Put them in a file and point the unit at it:\n[Service] EnvironmentFile=/etc/my-backup.env ExecStart=/usr/local/bin/my-backup.sh Keep that file readable only by the user who runs the service. Reload and restart after changing it.\nUser services Units placed in ~/.config/systemd/user are managed with systemctl --user and do not need root. They are useful for tools that only matter to one login. If the job should keep running while the user is not logged in, enable lingering with loginctl enable-linger .\nCommon mistakes Forgetting daemon-reload after an edit. Using a relative path in ExecStart. Expecting shell syntax to work without /bin/sh -c. Enabling both the timer and the service for a scheduled job. Leaving Wants=network-online.target out when the job needs the network. Using Restart=always for a job that should run exactly once. References [1] . systemd : systemd.service manual\n[2] . systemd : systemd.timer manual\n[3] . Arch Linux : systemd timers guide\n",
+  "wordCount" : "724",
   "inLanguage": "en",
-  "datePublished": "2026-12-05T00:00:00Z",
-  "dateModified": "2026-12-05T00:00:00Z",
+  "datePublished": "2025-11-18T00:00:00Z",
+  "dateModified": "2025-11-18T00:00:00Z",
   "author":{
     "@type": "Person",
     "name": "Shivam Dhamejani"
@@ -214,7 +214,7 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
     <h1 class="post-title entry-hint-parent">
       Linux Services with systemd
     </h1>
-    <div class="post-meta"><span title='2026-12-05 00:00:00 +0000 UTC'>December 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span>
+    <div class="post-meta"><span title='2025-11-18 00:00:00 +0000 UTC'>November 18, 2025</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Shivam Dhamejani</span>
 
 </div>
   </header> 
@@ -241,9 +241,20 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo systemctl daemon-reload
 </span></span><span style="display:flex;"><span>sudo systemctl enable --now my-backup.service
 </span></span><span style="display:flex;"><span>systemctl status my-backup.service
+</span></span><span style="display:flex;"><span>systemctl cat my-backup.service
+</span></span><span style="display:flex;"><span>systemctl is-active my-backup.service
+</span></span><span style="display:flex;"><span>systemctl is-enabled my-backup.service
 </span></span><span style="display:flex;"><span>sudo systemctl restart my-backup.service
 </span></span><span style="display:flex;"><span>sudo systemctl disable --now my-backup.service
-</span></span></code></pre></div><p>Run <code>daemon-reload</code> after you edit a unit file, otherwise systemd still uses the old version. <code>enable --now</code> enables the unit at boot and starts it immediately.</p>
+</span></span></code></pre></div><p>Run <code>daemon-reload</code> after you edit a unit file, otherwise systemd still uses the old version. <code>enable --now</code> enables the unit at boot and starts it immediately. <code>cat</code> shows the unit file as systemd reads it, including any drop-in overrides.</p>
+<h3 id="restarting-a-long-running-process">Restarting a long-running process<a hidden class="anchor" aria-hidden="true" href="#restarting-a-long-running-process">#</a></h3>
+<p>For a daemon that should stay up, a restart policy belongs in the <code>[Service]</code> section:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Type</span><span style="color:#f92672">=</span><span style="color:#e6db74">simple</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/bin/my-daemon</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Restart</span><span style="color:#f92672">=</span><span style="color:#e6db74">on-failure</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">RestartSec</span><span style="color:#f92672">=</span><span style="color:#e6db74">5s</span>
+</span></span></code></pre></div><p><code>Restart=on-failure</code> restarts after a non-zero exit. <code>Restart=always</code> also restarts after a clean exit, which is useful for a service that is meant to run forever. systemd does not restart a unit you deliberately stopped with <code>systemctl stop</code>.</p>
 <h3 id="timers-instead-of-cron">Timers instead of cron<a hidden class="anchor" aria-hidden="true" href="#timers-instead-of-cron">#</a></h3>
 <p>A timer is a unit with a <code>.timer</code> name that triggers the service with the same base name. Create <code>/etc/systemd/system/my-backup.timer</code>:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
@@ -259,6 +270,16 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
 </span></span><span style="display:flex;"><span>systemctl list-timers
 </span></span></code></pre></div><p><code>OnCalendar</code> uses the form <code>weekday year-month-day hour:minute:second</code>, and <code>*</code> means any value. <code>Persistent=true</code> runs the job once at boot if the machine was off when it was due. Use <code>systemctl list-timers</code> to see the next run and the last result.</p>
 <p>For a scheduled job, enable the timer and not the service. The timer starts the service when it is due.</p>
+<p><code>OnCalendar</code> follows the clock. For an interval relative to an event, use <code>OnBootSec=20min</code> for twenty minutes after boot or <code>OnUnitActiveSec=10min</code> for ten minutes after the last run. <code>AccuracySec</code> controls how loosely systemd may treat the time; a wider value lets the system group wakeups.</p>
+<h3 id="a-small-amount-of-sandboxing">A small amount of sandboxing<a hidden class="anchor" aria-hidden="true" href="#a-small-amount-of-sandboxing">#</a></h3>
+<p>A service does not need access to the whole machine. A few directives cover the common cases:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/local/bin/my-backup.sh</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">NoNewPrivileges</span><span style="color:#f92672">=</span><span style="color:#e6db74">true</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">PrivateTmp</span><span style="color:#f92672">=</span><span style="color:#e6db74">true</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ProtectSystem</span><span style="color:#f92672">=</span><span style="color:#e6db74">strict</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ReadWritePaths</span><span style="color:#f92672">=</span><span style="color:#e6db74">/var/lib/myapp</span>
+</span></span></code></pre></div><p><code>NoNewPrivileges=true</code> stops the process from gaining privileges through setuid binaries. <code>PrivateTmp=true</code> gives it a private <code>/tmp</code>. <code>ProtectSystem=strict</code> mounts most of the filesystem read-only, and <code>ReadWritePaths</code> opens the specific directories the job needs to write. Add only what the service actually needs; start small and check the logs.</p>
 <h3 id="reading-logs">Reading logs<a hidden class="anchor" aria-hidden="true" href="#reading-logs">#</a></h3>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>journalctl -u my-backup.service -f
 </span></span><span style="display:flex;"><span>journalctl -u my-backup.service --since today
@@ -270,6 +291,8 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">EnvironmentFile</span><span style="color:#f92672">=</span><span style="color:#e6db74">/etc/my-backup.env</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/local/bin/my-backup.sh</span>
 </span></span></code></pre></div><p>Keep that file readable only by the user who runs the service. Reload and restart after changing it.</p>
+<h3 id="user-services">User services<a hidden class="anchor" aria-hidden="true" href="#user-services">#</a></h3>
+<p>Units placed in <code>~/.config/systemd/user</code> are managed with <code>systemctl --user</code> and do not need root. They are useful for tools that only matter to one login. If the job should keep running while the user is not logged in, enable lingering with <code>loginctl enable-linger &lt;user&gt;</code>.</p>
 <h3 id="common-mistakes">Common mistakes<a hidden class="anchor" aria-hidden="true" href="#common-mistakes">#</a></h3>
 <ul>
 <li>Forgetting <code>daemon-reload</code> after an edit.</li>
@@ -277,6 +300,7 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
 <li>Expecting shell syntax to work without <code>/bin/sh -c</code>.</li>
 <li>Enabling both the timer and the service for a scheduled job.</li>
 <li>Leaving <code>Wants=network-online.target</code> out when the job needs the network.</li>
+<li>Using <code>Restart=always</code> for a job that should run exactly once.</li>
 </ul>
 <h2 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h2>
 <p>[1] . systemd : <a href='https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html'>systemd.service manual</a></p>
@@ -294,9 +318,9 @@ A simple service unit Create /etc/systemd/system/my-backup.service:
     <span class="title">« Prev</span>
     <span>Docker Compose for Beginners</span>
   </a>
-  <a class="next" href="https://dhamejanishivam.github.io/blogs/posts/pandas_core_operations/">
+  <a class="next" href="https://dhamejanishivam.github.io/blogs/posts/second_blog/">
     <span class="title">Next »</span>
-    <span>Pandas Core Operations</span>
+    <span>GitHub</span>
   </a>
 </nav>
 
